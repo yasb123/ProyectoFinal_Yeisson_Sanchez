@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Cart Screen -->
+        <div class="cart-screen">
+            <div class="header">
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="header-logo">MADY'SB</div>
+                <div class="back-btn" onclick="goToProducts()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Cart Items -->
+            <div class="cart-items" id="cart-items-container">
+                <!-- Los productos se cargarán dinámicamente desde el localStorage -->
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <div class="summary-label">Sub Total:</div>
+                    <div class="summary-value" id="subtotal">$0</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Tarifa IVA 19%:</div>
+                    <div class="summary-value" id="iva">$0</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Tarifa Retefuente 2.5%:</div>
+                    <div class="summary-value" id="retefuente">$0</div>
+                </div>
+                <div class="summary-row">
+                    <div class="summary-label">Descuento:</div>
+                    <div class="summary-value">No Aplica</div>
+                </div>
+                <div class="summary-total">
+                    <div>Total a pagar:</div>
+                    <div id="total">$0</div>
+                </div>
+            </div>
+
+            <!-- Cart Actions -->
+            <div class="cart-actions">
+                <button class="action-btn continue-shopping" onclick="goToProducts()">Seguir Comprando</button>
+                <button class="action-btn checkout-btn" onclick="checkout()">Pagar</button>
+            </div>
+        </div>
+
+      <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="goHome()">
+                <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProducts()">
+                <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+            </div>
+            <div class="nav-item active">
+                <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProfile()">
+                <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+        <a href="perfil.html" class="menu-item">Perfil</a>
+        <a href="#" class="menu-item">Configuración</a>
+        <a href="#" class="menu-item">Mensajes</a>
+        <a href="#" class="menu-item">Ayuda</a>
+        <a href="#" class="menu-item">Compartir</a>
+        <a href="#" class="menu-item">Descuentos</a>
+        <a href="#" class="menu-item">Escanea QR</a>
+        <a href="#" class="menu-item">Nosotros</a>
+        <a href="#" class="menu-item">Cerrar Sesión</a>
+    </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

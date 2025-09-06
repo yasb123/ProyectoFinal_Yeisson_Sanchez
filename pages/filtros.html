@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filtros - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="filtros-page">
+    <div class="container">
+        <!-- Header Modificado -->
+        <div class="header">
+            <div class="menu-btn" onclick="toggleMenu()">
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+            </div>
+            <div class="header-logo">MADY'SB</div>
+            <div class="back-btn" onclick="goBackFromFilters()"> <!-- Cambiado aquí -->
+                <svg viewBox="0 0 24 24">
+                    <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Filter Controls Modificado -->
+        <div class="filter-controls">
+            <button class="filter-btn">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3,2H21L19,6V20A1,1 0 0,1 18,21H6A1,1 0 0,1 5,20V6L3,2M7,8V10H17V8H7M7,12V14H15V12H7Z"/>
+                </svg>
+                Filtro
+            </button>
+            <button class="apply-btn" onclick="goToProductsFromFilters()"> <!-- Cambiado aquí -->
+                Aplicar
+            </button>
+            <button class="reset-btn" onclick="resetFilters()">
+                Reiniciar
+            </button>
+        </div>
+
+        <!-- Filter Content -->
+        <div class="filter-content">
+            <div class="filter-sidebar">
+                <!-- Camisas y Camibusos -->
+                <div class="filter-category">
+                    <div class="category-header active" onclick="toggleCategory(this)">
+                        Camisas y Camibusos
+                    </div>
+                </div>
+
+                <!-- Pantalones -->
+                <div class="filter-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        Pantalones
+                    </div>
+                </div>
+
+                <!-- Uniformes -->
+                <div class="filter-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        Uniformes
+                    </div>
+                </div>
+
+                <!-- Chaquetas -->
+                <div class="filter-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        Chaquetas
+                    </div>
+                </div>
+
+                <!-- Precio -->
+                <div class="filter-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        Precio
+                    </div>
+                </div>
+
+                <!-- Ordenar por -->
+                <div class="filter-category">
+                    <div class="category-header" onclick="toggleCategory(this)">
+                        Ordenar por
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-main">
+                <!-- Opciones de Camisas y Camibusos (mostradas por defecto) -->
+                <div class="filter-options" id="camisas-options">
+                    <div class="filter-tag" onclick="toggleFilter(this)">Oxford</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Deportivas</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Manga larga</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Camibuso</div>
+                </div>
+
+                <!-- Opciones de Pantalones (ocultas) -->
+                <div class="filter-options" id="pantalones-options" style="display: none;">
+                    <div class="filter-tag" onclick="toggleFilter(this)">Jean</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Drill</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Industrial</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Camuflado</div>
+                </div>
+
+                <!-- Opciones de Uniformes (ocultas) -->
+                <div class="filter-options" id="uniformes-options" style="display: none;">
+                    <div class="filter-tag" onclick="toggleFilter(this)">Antifluido</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Jean</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Manga larga</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Batas</div>
+                </div>
+
+                <!-- Opciones de Chaquetas (ocultas) -->
+                <div class="filter-options" id="chaquetas-options" style="display: none;">
+                    <div class="filter-tag" onclick="toggleFilter(this)">Rompevientos</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Deportivas</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Corporativa</div>
+                    <div class="filter-tag" onclick="toggleFilter(this)">Chalecos</div>
+                </div>
+
+                <!-- Sección de Precio (oculta) -->
+                <div class="price-section" id="precio-options" style="display: none;">
+                    <div class="price-inputs">
+                        <input type="text" class="price-input" placeholder="Mín." value="">
+                        <input type="text" class="price-input" placeholder="Máx." value="">
+                    </div>
+                    <div class="price-range">Hasta $50.000</div>
+                    <div class="price-range">Desde $30.000 a $120.000</div>
+                </div>
+
+                <!-- Sección de Ordenar por (oculta) -->
+                <div class="sort-section" id="ordenar-options" style="display: none;">
+                    <div class="sort-option" onclick="selectSort(this)">Mas Relevantes</div>
+                    <div class="sort-option" onclick="selectSort(this)">Menor Precio</div>
+                    <div class="sort-option" onclick="selectSort(this)">Mayor Precio</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="goHome()">
+                <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+            </div>
+            <div class="nav-item active">
+                <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToCart()">
+                <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProfile()">
+                <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+        <a href="perfil.html" class="menu-item">Perfil</a>
+        <a href="#" class="menu-item">Configuración</a>
+        <a href="#" class="menu-item">Mensajes</a>
+        <a href="#" class="menu-item">Ayuda</a>
+        <a href="#" class="menu-item">Compartir</a>
+        <a href="#" class="menu-item">Descuentos</a>
+        <a href="#" class="menu-item">Escanea QR</a>
+        <a href="#" class="menu-item">Nosotros</a>
+        <a href="#" class="menu-item">Cerrar Sesión</a>
+    </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

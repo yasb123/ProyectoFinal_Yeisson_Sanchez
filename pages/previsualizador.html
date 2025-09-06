@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Previsualizador - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Product Preview Screen -->
+        <div class="product-preview-screen">
+            <div class="header">
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="header-logo">MADY'SB</div>
+                <div class="back-btn" onclick="goToProducts()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="product-image-container">
+                <div class="product-image-placeholder" id="product-image">Camisa Oxford</div>
+            </div>
+
+            <div class="product-details">
+                <h1 class="product-title" id="product-name">Camisa en Oxford</h1>
+                <p class="product-description" id="product-description">
+                    Camisa tipo polo con cuello en terminaciones tipo<br>
+                    Oxford para trabajo, con tres botones.
+                </p>
+
+                <div class="size-section">
+                    <h3 class="section-title">Talla</h3>
+                    <div class="size-grid">
+                        <div class="size-option" onclick="selectSize(this)">S</div>
+                        <div class="size-option" onclick="selectSize(this)">M</div>
+                        <div class="size-option" onclick="selectSize(this)">L</div>
+                        <div class="size-option" onclick="selectSize(this)">XL</div>
+                    </div>
+                </div>
+
+                <div class="color-section">
+                    <h3 class="section-title">Color</h3>
+                    <div class="color-grid" id="color-grid">
+                        <div class="color-option selected" style="background: #2167b0;" onclick="selectColor(this)"></div>
+                        <div class="color-option" style="background: #102134;" onclick="selectColor(this)"></div>
+                        <div class="color-option" style="background: #666;" onclick="selectColor(this)"></div>
+                        <div class="color-option" style="background: #fff; border: 1px solid #eee;" onclick="selectColor(this)"></div>
+                    </div>
+                </div>
+
+                <div class="quantity-section">
+                    <h3 class="section-title">Cantidad</h3>
+                    <div class="quantity-selector">
+                        <div class="quantity-btn" onclick="decreaseQuantity()">-</div>
+                        <div class="quantity-value" id="quantity">1</div>
+                        <div class="quantity-btn" onclick="increaseQuantity()">+</div>
+                    </div>
+                </div>
+
+                <div class="price-section">
+                    <div class="product-price" id="dynamic-price">$32.000</div>
+                    <button class="add-to-cart-btn" onclick="addToCart()">Agregar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+            <div class="bottom-nav">
+                <div class="nav-item" onclick="goHome()">
+                    <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+                </div>
+                <div class="nav-item active">
+                    <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+                </div>
+                <div class="nav-item" onclick="goToCart()">
+                    <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+                </div>
+                <div class="nav-item" onclick="goToProfile()">
+                    <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+                <a href="#" class="menu-item">Perfil</a>
+                <a href="#" class="menu-item">Configuración</a>
+                <a href="#" class="menu-item">Mensajes</a>
+                <a href="#" class="menu-item">Ayuda</a>
+                <a href="#" class="menu-item">Compartir</a>
+                <a href="#" class="menu-item">Descuentos</a>
+                <a href="#" class="menu-item">Escanea QR</a>
+                <a href="#" class="menu-item">Nosotros</a>
+                <a href="#" class="menu-item">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

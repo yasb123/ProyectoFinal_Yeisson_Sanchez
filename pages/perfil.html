@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Screen -->
+        <div class="profile-content">
+            <div class="header">
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="header-logo">MADY'SB</div>
+                <div class="back-btn" onclick="goBack()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="profile-header">
+                <div class="profile-avatar-container">
+                    <div class="profile-avatar" id="profile-avatar">Y</div>
+                    <div class="edit-avatar-btn" onclick="editAvatar()">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20.71,7.04C21.1,6.65 21.1,6 20.71,5.63L18.37,3.29C18,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="profile-name" id="profile-name">Yeisson Arturo Sánchez Bautista</h1>
+                <p class="profile-email" id="profile-email">yasb123@hotmail.com</p>
+                <p class="profile-phone" id="profile-phone">3202274616</p>
+                <p class="profile-id" id="profile-id">102233.396.571</p>
+                <p class="profile-address" id="profile-address">Cra 7K #58G - 21, Bogotá</p>
+                <button class="edit-profile-btn" onclick="editProfile()">Editar Perfil</button>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-value" id="purchases-count">0</div>
+                    <div class="stat-label">Tus Compras</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="target-amount">100</div>
+                    <div class="stat-label">Tu Meta</div>
+                    <div class="edit-target" onclick="editTarget()">▼ Editar</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="points-count">0</div>
+                    <div class="stat-label">Tus Puntos</div>
+                </div>
+            </div>
+
+            <div class="message-section">
+                <h2 class="section-title">Escríbenos</h2>
+                <textarea class="message-input" placeholder="Escribe tu mensaje para solicitudes de uniformes personalizados..." id="message-text"></textarea>
+                <button class="send-message-btn" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="goToHome()">
+                <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProducts()">
+                <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToCart()">
+                <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+            </div>
+            <div class="nav-item active">
+                <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+        <a href="perfil.html" class="menu-item">Perfil</a>
+        <a href="#" class="menu-item">Configuración</a>
+        <a href="#" class="menu-item">Mensajes</a>
+        <a href="#" class="menu-item">Ayuda</a>
+        <a href="#" class="menu-item">Compartir</a>
+        <a href="#" class="menu-item">Descuentos</a>
+        <a href="#" class="menu-item">Escanea QR</a>
+        <a href="#" class="menu-item">Nosotros</a>
+        <a href="#" class="menu-item">Cerrar Sesión</a>
+    </div>
+        </div>
+
+        <!-- Modal para editar meta -->
+        <div class="modal-overlay" id="targetModal">
+            <div class="modal-content">
+                <h2 class="modal-title">Editar Meta de Compras</h2>
+                <input type="number" class="modal-input" id="targetInput" placeholder="Ingresa tu meta" min="0">
+                <div class="modal-actions">
+                    <button class="modal-btn modal-cancel" onclick="closeModal()">Cancelar</button>
+                    <button class="modal-btn modal-save" onclick="saveTarget()">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

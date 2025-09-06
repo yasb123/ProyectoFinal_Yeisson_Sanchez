@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Productos - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Products Screen -->
+        <div class="products-screen">
+            <!-- Header Modificado -->
+            <div class="header">
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="header-logo">MADY'SB</div>
+                <div class="back-btn" onclick="goBackFromProducts()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <h1 class="page-title">Nuestros Productos</h1>
+
+            <div class="filter-section">
+                <button class="filter-btn" onclick="goToFilters()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3,2H21L19,6V20A1,1 0 0,1 18,21H6A1,1 0 0,1 5,20V6L3,2M7,8V10H17V8H7M7,12V14H15V12H7Z"/>
+                    </svg>
+                    Filtro
+                </button>
+            </div>
+
+            <div class="products-grid">
+                <!-- Camisas y Camibusos -->
+                <div class="product-card" data-id="1">
+                    <div class="product-image">
+                        <div class="product-placeholder">Camisa Oxford</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Camisa en Oxford</div>
+                        <div class="product-price">$32.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="2">
+                    <div class="product-image">
+                        <div class="product-placeholder">Camisa Deportiva</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Camisa en Cuello Deportivo</div>
+                        <div class="product-price">$32.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="3">
+                    <div class="product-image">
+                        <div class="product-placeholder">Camisa M/L</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Camisa Manga Larga</div>
+                        <div class="product-price">$38.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="4">
+                    <div class="product-image">
+                        <div class="product-placeholder">Camibuso</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Camibuso en Franela</div>
+                        <div class="product-price">$38.000</div>
+                    </div>
+                </div>
+
+                <!-- Pantalones -->
+                <div class="product-card" data-id="5">
+                    <div class="product-image">
+                        <div class="product-placeholder">Drill Camo</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pantalón Drill Camuflado</div>
+                        <div class="product-price">$42.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="6">
+                    <div class="product-image">
+                        <div class="product-placeholder">Drill Camo I</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pantalón en Drill Camuflado I</div>
+                        <div class="product-price">$45.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="7">
+                    <div class="product-image">
+                        <div class="product-placeholder">Drill Simple</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pantalón en Drill Sencillo</div>
+                        <div class="product-price">$38.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="8">
+                    <div class="product-image">
+                        <div class="product-placeholder">Jean</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Pantalón en Jean</div>
+                        <div class="product-price">$38.000</div>
+                    </div>
+                </div>
+
+                <!-- Uniformes -->
+                <div class="product-card" data-id="9">
+                    <div class="product-image">
+                        <div class="product-placeholder">Antifluido</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Uniforme Antifluido</div>
+                        <div class="product-price">$120.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="10">
+                    <div class="product-image">
+                        <div class="product-placeholder">Antifluido Dama</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Uniforme Antifluido Dama</div>
+                        <div class="product-price">$145.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="11">
+                    <div class="product-image">
+                        <div class="product-placeholder">Jean Dama</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Uniforme Jean Dama</div>
+                        <div class="product-price">$145.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="12">
+                    <div class="product-image">
+                        <div class="product-placeholder">Bata</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Bata Antifluido Dama</div>
+                        <div class="product-price">$45.000</div>
+                    </div>
+                </div>
+
+                <!-- Chaquetas y Chalecos -->
+                <div class="product-card" data-id="13">
+                    <div class="product-image">
+                        <div class="product-placeholder">Rompevientos</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chaqueta Rompevientos</div>
+                        <div class="product-price">$30.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="14">
+                    <div class="product-image">
+                        <div class="product-placeholder">Corp. Rompe</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chaqueta Rompevientos Corporativa</div>
+                        <div class="product-price">$30.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="15">
+                    <div class="product-image">
+                        <div class="product-placeholder">Corp. Forrada</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chaqueta Corporativa Forrada</div>
+                        <div class="product-price">$30.000</div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-id="16">
+                    <div class="product-image">
+                        <div class="product-placeholder">Chaleco</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">Chaleco Drill</div>
+                        <div class="product-price">$30.000</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="goHome()">
+                <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+            </div>
+            <div class="nav-item active">
+                <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToCart()">
+                <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProfile()">
+                <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+        <a href="perfil.html" class="menu-item">Perfil</a>
+        <a href="#" class="menu-item">Configuración</a>
+        <a href="#" class="menu-item">Mensajes</a>
+        <a href="#" class="menu-item">Ayuda</a>
+        <a href="#" class="menu-item">Compartir</a>
+        <a href="#" class="menu-item">Descuentos</a>
+        <a href="#" class="menu-item">Escanea QR</a>
+        <a href="#" class="menu-item">Nosotros</a>
+        <a href="#" class="menu-item">Cerrar Sesión</a>
+    </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

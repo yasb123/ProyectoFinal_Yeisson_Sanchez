@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Home Screen -->
+        <div class="home-screen" id="homeScreen" style="display:block;">
+            <div class="header">
+                <div class="menu-btn" onclick="toggleMenu()">
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                    <div class="menu-line"></div>
+                </div>
+                <div class="header-logo">MADY'SB</div>
+                <div style="width: 24px;"></div>
+            </div>
+
+            <div class="banner">
+                <div class="banner-title">NUEVOS MODELOS</div>
+                <div class="banner-subtitle">50% de Descuento</div>
+            </div>
+
+            <div class="categories-section">
+                <h2 class="categories-title">Categorías</h2>
+                <div class="categories-grid">
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="../img/camisa_cat.png" alt="Camisas y Camibusos" class="category-png-icon">
+                        </div>
+                        <div class="category-name">Camisas y Camibusos</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="../img/pantalon_cat.png" alt="Pantalones" class="category-png-icon">
+                        </div>
+                        <div class="category-name">Pantalones</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="../img/uniforme_cat.png" alt="Uniformes" class="category-png-icon">
+                        </div>
+                        <div class="category-name">Uniformes</div>
+                    </div>
+                    
+                    <div class="category-item">
+                        <div class="category-icon">
+                            <img src="../img/chaqueta_cat.png" alt="Chaquetas y Chalecos" class="category-png-icon">
+                        </div>
+                        <div class="category-name">Chaquetas y Chalecos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom-nav">
+                <div class="nav-item active">
+                    <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+                </div>
+                <div class="nav-item">
+                    <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+                </div>
+                <div class="nav-item">
+                    <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+                </div>
+                <div class="nav-item">
+                    <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+                <a href="perfil.html" class="menu-item">Perfil</a>
+                <a href="#" class="menu-item">Configuración</a>
+                <a href="#" class="menu-item">Mensajes</a>
+                <a href="#" class="menu-item">Ayuda</a>
+                <a href="#" class="menu-item">Compartir</a>
+                <a href="#" class="menu-item">Descuentos</a>
+                <a href="#" class="menu-item">Escanea QR</a>
+                <a href="#" class="menu-item">Nosotros</a>
+                <a href="#" class="menu-item">Cerrar Sesión</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

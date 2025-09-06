@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos - MADY'SB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Exo:wght@300;400;500;600;700&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="menu-btn" onclick="toggleMenu()">
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+            </div>
+            <div class="header-logo">MADY'SB</div>
+            <div class="back-btn" onclick="goToCart()">
+                <svg viewBox="0 0 24 24">
+                    <path d="M20,11V13H8L13.5,18.5L12.08,19.92L4.16,12L12.08,4.08L13.5,5.5L8,11H20Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="page-title">Detalles de pago</div>
+
+        <!-- Payment Content -->
+        <div class="payment-content">
+            <!-- Total Section -->
+            <div class="total-section">
+                <div class="total-label">Total a pagar:</div>
+                <div class="total-amount" id="total-amount">$125.820</div>
+            </div>
+
+            <!-- Person Type Selection -->
+            <div class="person-type-section">
+                <div class="section-title">Tipo de persona:</div>
+                <div class="person-type-options">
+                    <div class="person-option">
+                        <div class="radio-btn" id="natural-person" onclick="selectPersonType('natural')"></div>
+                        <span>Persona Natural</span>
+                    </div>
+                    <div class="person-option">
+                        <div class="radio-btn" id="legal-person" onclick="selectPersonType('legal')"></div>
+                        <span>Persona Jurídica</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <div class="method-tabs">
+                    <div class="method-tab active" onclick="selectPaymentMethod('card')">Pago con tarjeta</div>
+                    <div class="method-tab" onclick="selectPaymentMethod('pse')">Pago con PSE</div>
+                </div>
+
+                <!-- Card Payment Form -->
+                <div class="card-payment" id="card-payment">
+                    <div class="card-types">
+                        <div class="card-type selected" id="visa-card" onclick="selectCardType('visa')">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17.5,15.5H16.25V12.5H17.5A1,1 0 0,1 18.5,13.5V14.5A1,1 0 0,1 17.5,15.5M18.5,9.5H16.25V11H18.5V9.5M7,15.5H5.5V9.5H7A1.5,1.5 0 0,1 8.5,11V13A1.5,1.5 0 0,1 7,15.5M8.5,9.5V11H7V9.5H8.5M9.5,15.5V9.5H11.25V11.25H13V9.5H14.75V15.5H13V12.75H11.25V15.5H9.5M19,4A2,2 0 0,1 21,6V18A2,2 0 0,1 19,20H5A2,2 0 0,1 3,18V6A2,2 0 0,1 5,4H19Z" fill="#1a1f71"/>
+                            </svg>
+                        </div>
+                        <div class="card-type" id="mastercard-card" onclick="selectCardType('mastercard')">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19,4H5A2,2 0 0,0 3,6V18A2,2 0 0,0 5,20H19A2,2 0 0,0 21,18V6A2,2 0 0,0 19,4Z" fill="#ff5f00"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <form id="card-form">
+                        <div class="form-group">
+                            <label class="form-label">Nombre</label>
+                            <input type="text" class="form-input" placeholder="Ingresa tu nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Apellido</label>
+                            <input type="text" class="form-input" placeholder="Ingresa tu apellido" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Número de Tarjeta</label>
+                            <input type="text" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">THRU</label>
+                                <input type="text" class="form-input" placeholder="MM/AA" maxlength="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">CVC</label>
+                                <input type="text" class="form-input" placeholder="123" maxlength="3" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="pay-btn">Pagar</button>
+                    </form>
+                </div>
+
+                <!-- PSE Payment Form -->
+                <div class="pse-payment" id="pse-payment">
+                    <div class="form-group">
+                        <label class="form-label">Elige tu banco</label>
+                        <select class="bank-select" id="bank-select">
+                            <option value="">Selecciona tu banco</option>
+                            <option value="bancolombia">Bancolombia</option>
+                            <option value="davivienda">Davivienda</option>
+                            <option value="bbva">BBVA</option>
+                            <option value="bogota">Banco de Bogotá</option>
+                            <option value="popular">Banco Popular</option>
+                            <option value="avvilldas">AV Villas</option>
+                            <option value="nequi">Nequi</option>
+                            <option value="daviplata">Daviplata</option>
+                            <option value="itau">Itaú</option>
+                            <option value="scotiabank">Scotiabank Colpatria</option>
+                            <option value="cajasocial">Banco Caja Social</option>
+                            <option value="falabella">Banco Falabella</option>
+                            <option value="pichincha">Banco Pichincha</option>
+                            <option value="gnb">GNB Sudameris</option>
+                            <option value="occidente">Banco de Occidente</option>
+                            <option value="procredit">Banco ProCredit</option>
+                        </select>
+                    </div>
+                    <button class="pay-btn" onclick="redirectToBank()">Pagar</button>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="security-notice">
+                Transacción segura ▪ Todos tus datos están protegidos
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item" onclick="goHome()">
+                <img src="../img/home_icon.png" alt="Inicio" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProducts()">
+                <img src="../img/productos_icon.png" alt="Productos" class="nav-icon">
+            </div>
+            <div class="nav-item active">
+                <img src="../img/carrito_icon.png" alt="Carrito" class="nav-icon">
+            </div>
+            <div class="nav-item" onclick="goToProfile()">
+                <img src="../img/perfil_icon.png" alt="Perfil" class="nav-icon">
+            </div>
+        </div>
+
+        <!-- Side Menu -->
+        <div class="menu-overlay" id="menuOverlay" onclick="closeMenu()"></div>
+        <div class="side-menu" id="sideMenu">
+            <div class="menu-header">
+                <div class="menu-logo">MADY'SB</div>
+                <div class="menu-close" onclick="closeMenu()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+                    </svg>
+                </div>
+            </div>
+            <div class="menu-items">
+        <a href="perfil.html" class="menu-item">Perfil</a>
+        <a href="#" class="menu-item">Configuración</a>
+        <a href="#" class="menu-item">Mensajes</a>
+        <a href="#" class="menu-item">Ayuda</a>
+        <a href="#" class="menu-item">Compartir</a>
+        <a href="#" class="menu-item">Descuentos</a>
+        <a href="#" class="menu-item">Escanea QR</a>
+        <a href="#" class="menu-item">Nosotros</a>
+        <a href="#" class="menu-item">Cerrar Sesión</a>
+    </div>
+        </div>
+
+        <!-- Payment Success Notification -->
+<div class="payment-success" id="payment-success">
+    <div class="success-content">
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z"/>
+            </svg>
+        </div>
+        <div class="success-title">¡Pago exitoso!</div>
+        <div class="success-message">El pago se ha realizado satisfactoriamente. El dinero se ha debitado de manera correcta.</div>
+        <button class="success-button" onclick="closeSuccess()">Aceptar</button>
+    </div>
+</div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
